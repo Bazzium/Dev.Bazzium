@@ -1,3 +1,4 @@
+import { ArrowUpRight } from './components/arrow-up-right';
 import { ContactForm } from './components/contact-form';
 import { Component, inject } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
@@ -11,7 +12,7 @@ import { SeoService } from './services/seo.service';
 
 @Component({
   selector: 'app-dev-page',
-  imports: [ContactForm, RouterLink, DevArt, SectionArt, ParallaxDirective, RevealDirective],
+  imports: [ArrowUpRight, ContactForm, RouterLink, DevArt, SectionArt, ParallaxDirective, RevealDirective],
   template: `
     <div class="page-topline"><span>NEZAVISNI WEB STUDIO / BAZZIUM</span>@if (page.kind !== 'not-found') { <button type="button" class="motion-toggle" (click)="toggleMotion()" [attr.aria-pressed]="motionPaused">{{ motionPaused ? 'Pokreni animacije' : 'Pauziraj animacije' }}</button> }</div><div class="intro-layout" [class.home-intro]="page.kind === 'home'" [class.inner-intro]="page.kind !== 'home'" [attr.data-page]="page.kind"><section class="intro">
       <p class="eyebrow">{{ page.eyebrow }}</p>
@@ -24,7 +25,7 @@ import { SeoService } from './services/seo.service';
         <div class="page-motif service-motif" aria-hidden="true"><span>JEDAN SAJT / SVAKI EKRAN</span><app-section-art class="responsive-devices" variant="responsive" /></div>
       }
       @case ('portfolio') {
-        <div class="page-motif portfolio-motif"><strong>03<span>/ ODABRANA PROJEKTA</span></strong><p>Tri različita posla.<br>Tri digitalna potpisa.</p></div>
+        <div class="page-motif portfolio-motif"><strong>04<span>/ ODABRANA PROJEKTA</span></strong><p>Četiri različita posla.<br>Četiri digitalna potpisa.</p></div>
       }
       @case ('process') {
         <div class="page-motif process-motif" aria-label="Četiri koraka saradnje"><span>OD PRVOG RAZGOVORA DO OBJAVE</span><div><b>01</b><i></i><b>02</b><i></i><b>03</b><i></i><b>04</b></div></div>
@@ -36,16 +37,20 @@ import { SeoService } from './services/seo.service';
     </div>
     @if (page.kind === 'home') {
       <div class="hero-content">
-        <div><h2>Od prve stranice do poslovnog sistema.</h2><p>Predstavi ponudu, prodaj online ili pojednostavi svakodnevni rad. Razvijamo interfejs, bazu podataka i poslovnu logiku kao povezanu celinu.</p><div class="actions"><a class="btn" routerLink="/kontakt">Razgovarajmo o tvom projektu ↗</a><a class="btn secondary" routerLink="/portfolio">Pogledaj radove</a></div></div>
-        <aside class="studio-note"><span class="eyebrow">01 / OD IDEJE DO OBJAVE</span><h2>Dobro rešenje počinje<br>dobrim razumevanjem.</h2><p>Tvoj posao je polazna tačka. Dizajn i tehnologija daju mu prostor da se predstavi.</p><a routerLink="/saradnja">Upoznaj proces ↗</a></aside>
+        <div><h2>Od prve stranice do poslovnog sistema.</h2><p>Predstavi ponudu, prodaj online ili pojednostavi svakodnevni rad. Razvijamo interfejs, bazu podataka i poslovnu logiku kao povezanu celinu.</p><div class="actions"><a class="btn" routerLink="/kontakt">Razgovarajmo o tvom projektu <app-arrow-up-right /></a><a class="btn secondary" routerLink="/portfolio">Pogledaj radove</a></div></div>
+        <aside class="studio-note"><span class="eyebrow">01 / OD IDEJE DO OBJAVE</span><h2>Dobro rešenje počinje<br>dobrim razumevanjem.</h2><p>Tvoj posao je polazna tačka. Dizajn i tehnologija daju mu prostor da se predstavi.</p><a routerLink="/saradnja">Upoznaj proces <app-arrow-up-right /></a></aside>
       </div>
       <section class="section motion-section" appParallax><app-section-art class="section-background" variant="orbit" /><h2>Šta je potrebno tvom poslu?</h2><div class="grid services-grid">
         @for (service of services; track service.title; let i = $index) {
           <article class="service-card" appReveal [style.--reveal-delay]="i * 170 + 'ms'">
             <header class="service-card-heading"><span aria-hidden="true">0{{ i + 1 }}</span><h3>{{ service.title }}</h3></header>
-            <p>{{ service.text }}</p>
-            <app-section-art class="card-art" [variant]="service.art" />
-            <a routerLink="/usluge">Istraži usluge ↗</a>
+            <div class="service-card-body">
+              <p>{{ service.text }}</p>
+              <app-section-art class="card-art" [variant]="service.art" [compact]="true" />
+            </div>
+            <div class="service-card-footer">
+              <a routerLink="/usluge">Istraži usluge <app-arrow-up-right /></a>
+            </div>
           </article>
         }
       </div></section>
@@ -61,7 +66,7 @@ import { SeoService } from './services/seo.service';
     @if (page.kind === 'portfolio') {
       <div class="grid projects">
         @for (project of projects; track project.url; let i = $index) {
-          <article><app-section-art class="card-art" variant="layers" [gradientId]="'portfolio-axis-' + i" /><p class="eyebrow">{{ project.type }}</p><h2>{{ project.title }}</h2><p>{{ project.text }}</p><a [href]="project.url" target="_blank" rel="noopener noreferrer">Poseti {{ project.domain }} ↗<span class="sr-only"> (novi tab)</span></a></article>
+          <article><app-section-art class="card-art" variant="layers" [gradientId]="'portfolio-axis-' + i" /><p class="eyebrow">{{ project.type }}</p><h2>{{ project.title }}</h2><p>{{ project.text }}</p><a [href]="project.url" target="_blank" rel="noopener noreferrer">Poseti {{ project.domain }} <app-arrow-up-right /><span class="sr-only"> (novi tab)</span></a></article>
         }
       </div>
       <p class="portfolio-note">Svaki projekat počinje drugačijim poslom, publikom i ciljem. Pogledaj objavljene sajtove da upoznaš dosadašnji rad.</p>
@@ -79,7 +84,7 @@ import { SeoService } from './services/seo.service';
     }
     @if (page.kind === 'not-found') { <a class="btn" routerLink="/">Vrati se na početnu</a> }
     @if (page.kind !== 'contact' && page.kind !== 'not-found') {
-      <section class="cta motion-section" appParallax><app-section-art class="section-background" variant="orbit" /><div><p class="eyebrow">Sledeći korak</p><h2>Hajde da razvijemo tvoju ideju.</h2></div><a class="btn" routerLink="/kontakt">Pošalji upit ↗</a></section>
+      <section class="cta motion-section" appParallax><app-section-art class="section-background" variant="orbit" /><div><p class="eyebrow">Sledeći korak</p><h2>Hajde da razvijemo tvoju ideju.</h2></div><a class="btn" routerLink="/kontakt">Pošalji upit <app-arrow-up-right /></a></section>
     }
   `,
   styleUrl: './dev-page.scss',
@@ -98,6 +103,7 @@ export class DevPage {
     { title: 'Integracije i unapređenja', art: 'integrations', text: 'Poveži alate koje koristiš i unapredi postojeće rešenje.', details: 'API integracije, povezivanje sa CRM/ERP sistemima i automatizacija razmene podataka. Nadogradnja funkcionalnosti i redizajn postojećih sajtova i aplikacija.' },
   ];
   protected readonly projects = [
+    { title: 'Bel Centar', type: 'Elektromaterijal i elektrooprema', text: 'Sajt sa katalogom elektromaterijala i elektroopreme, pregledom asortimana i slanjem upita za proizvode.', domain: 'belcentar.rs', url: 'https://belcentar.rs/' },
     { title: 'Naplati Sudar', type: 'Uslužna delatnost', text: 'Sajt za predstavljanje usluge naplate štete posle saobraćajne nezgode.', domain: 'naplatisudar.rs', url: 'https://naplatisudar.rs/' },
     { title: 'Fitness Flow', type: 'Fitness i mentorstvo', text: 'Prezentacija online mentorstva, treninga i podrške.', domain: 'fitnessflow.rs', url: 'http://fitnessflow.rs/' },
     { title: 'Bazzium', type: 'Tehnologija', text: 'Prezentacija iGaming tehnologije, proizvoda i mogućnosti integracije.', domain: 'bazzium.com', url: 'https://bazzium.com/' },

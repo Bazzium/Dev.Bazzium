@@ -3,7 +3,7 @@ import { Component, Input } from '@angular/core';
 @Component({
   selector: 'app-section-art',
   template: `
-    <svg viewBox="0 0 360 220" fill="none" aria-hidden="true" focusable="false">
+    <svg [attr.viewBox]="compact ? '40 20 280 180' : '0 0 360 220'" [class.compact]="compact" fill="none" aria-hidden="true" focusable="false">
       @switch (variant) {
         @case ('commerce') {
           <g class="float">
@@ -142,6 +142,7 @@ import { Component, Input } from '@angular/core';
     </svg>`,
   styles: [`
     :host{display:block;pointer-events:none}svg{width:100%;height:auto;overflow:visible}
+    .compact :is(path,rect,circle,ellipse){vector-effect:non-scaling-stroke}
     .scroll-rotate{transform-origin:180px 110px;transform:rotate(var(--scroll-turn,0deg))}
     .draw-path{stroke-dashoffset:var(--scroll-dash,325)}
     .layer-lines path{stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
@@ -175,6 +176,7 @@ import { Component, Input } from '@angular/core';
   `],
 })
 export class SectionArt {
+  @Input() compact = false;
   @Input() variant = 'code';
   @Input() gradientId = 'layer-axis-fade';
   // Matching desktop/mobile compositions: business, campaign, portfolio, editorial.

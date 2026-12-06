@@ -1,9 +1,10 @@
+import { ArrowUpRight } from './arrow-up-right';
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-contact-form',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, ArrowUpRight],
   template: `
     <form [formGroup]="form" (ngSubmit)="submit()" novalidate [attr.aria-busy]="sending()">
       <div class="fields">
@@ -28,7 +29,7 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
       </label>
       <div class="trap" aria-hidden="true"><label>Website<input formControlName="website" tabindex="-1" autocomplete="off"></label></div>
       <p class="privacy-note">Email koristimo da odgovorimo na tvoj upit.</p>
-      <button type="submit" [disabled]="sending()">{{ sending() ? 'Slanje…' : 'Pošalji upit ↗' }}</button>
+      <button type="submit" [disabled]="sending()">{{ sending() ? 'Slanje…' : 'Pošalji upit' }} @if (!sending()) { <app-arrow-up-right /> }</button>
       @if (success()) { <p class="success" role="status">Upit je poslat. Hvala što si nam predstavio svoju ideju!</p> }
       @if (error()) { <p class="error" role="alert">{{ error() }} Možeš nam pisati na <a href="mailto:dev@bazzium.com">dev&#64;bazzium.com</a>.</p> }
     </form>`,
@@ -36,6 +37,8 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
     :host{display:block;margin-top:1.8rem}.fields{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
     label{display:flex;flex-direction:column;gap:.6rem;color:var(--heading-text);font-size:.85rem;font-weight:600}
     input,select,textarea{width:100%;box-sizing:border-box;background:#0b1423;border:1px solid #354660;border-radius:6px;color:#e9f0fa;padding:.85rem;font:400 .9rem var(--font-body);color-scheme:dark}
+    select{appearance:none;-webkit-appearance:none;padding-right:2.75rem;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e9f0fa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .85rem center;background-size:1rem 1rem}
+    @media(forced-colors:active){select{appearance:auto;-webkit-appearance:auto;background-image:none}}
     textarea{resize:vertical;min-height:140px}input::placeholder,textarea::placeholder{color:#8b9cb4}
     input:focus,select:focus,textarea:focus{outline:2px solid #63f5d2;outline-offset:2px}
     [aria-invalid=true]{border-color:#ff9caa}small{min-height:1.2rem;color:#ff9caa;font-weight:400}
@@ -44,6 +47,7 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
     .privacy-note{font-size:.75rem;color:var(--text-muted);margin:.5rem 0 1.2rem}.success{color:#63f5d2}.error{color:#ffb0ba}
     .trap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
     @media(max-width:600px){.fields{grid-template-columns:1fr}}
+    @media(max-width:800px){button[type=submit]{width:100%;text-align:center}}
   `],
 })
 export class ContactForm {

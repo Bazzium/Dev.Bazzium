@@ -1,9 +1,11 @@
+import { ArrowUpRight } from './components/arrow-up-right';
 import { isPlatformBrowser } from '@angular/common';
 import {
   AfterViewInit,
   Component,
   ElementRef,
   Inject,
+  HostListener,
   OnDestroy,
   PLATFORM_ID,
   ViewChild,
@@ -14,11 +16,13 @@ import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink],
+  imports: [RouterOutlet, RouterLink, ArrowUpRight],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
 export class App implements AfterViewInit, OnDestroy {
+  @ViewChild('menuToggle') private readonly menuToggle?: ElementRef<HTMLButtonElement>;
+  private previousRootOverflow = '';
   @ViewChild('siteShell') private readonly siteShell?: ElementRef<HTMLElement>;
   @ViewChild('primaryNav') private readonly primaryNav?: ElementRef<HTMLElement>;
   @ViewChild('forOperatorsMenu') private readonly forOperatorsMenu?: ElementRef<HTMLElement>;
@@ -75,7 +79,10 @@ export class App implements AfterViewInit, OnDestroy {
     const onClick = (event: MouseEvent) => {
       void this.onAppNavigationClick(event);
     };
-    const onResize = () => this.scheduleNavLayoutUpdate();
+    const onResize = () => {
+      if (window.innerWidth > 920 && this.menuOpen()) this.closeMenu();
+      this.scheduleNavLayoutUpdate();
+    };
 
     shell.addEventListener('click', onClick, { capture: true });
     this.removePrimaryNavListener = () => shell.removeEventListener('click', onClick, { capture: true });
@@ -109,6 +116,7 @@ export class App implements AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.closeMenu();
     this.destroyed = true;
     this.navResizeObserver?.disconnect();
     this.removeFontListener?.();
@@ -129,16 +137,44 @@ export class App implements AfterViewInit, OnDestroy {
   }
 
   protected toggleMenu(): void {
-    this.menuOpen.update((value) => !value);
-
+    if (this.menuOpen()) { this.closeMenu(); return; }
+    this.menuOpen.set(true);
     if (this.isBrowser) {
-      window.requestAnimationFrame(() => this.updateNavIndicator());
+      // Lock the root scroller: locking body creates a new scroll container
+      // and makes the sticky header scroll out of the viewport.
+      this.previousRootOverflow = document.documentElement.style.overflow;
+      document.documentElement.style.overflow = 'hidden';
+      window.requestAnimationFrame(() => {
+        if (!this.menuOpen() || this.destroyed) return;
+        this.primaryNav?.nativeElement.querySelector<HTMLButtonElement>('.menu-close')?.focus({ preventScroll: true });
+        this.updateNavIndicator();
+      });
     }
   }
 
   protected closeMenu(): void {
+    const wasOpen = this.menuOpen();
     this.menuOpen.set(false);
     this.forOperatorsMenuOpen.set(false);
+    if (this.isBrowser && wasOpen) {
+      document.documentElement.style.overflow = this.previousRootOverflow;
+      this.menuToggle?.nativeElement.focus({ preventScroll: true });
+    }
+  }
+
+  @HostListener('document:keydown', ['$event'])
+  protected onMenuKeydown(event: KeyboardEvent): void {
+    if (!this.menuOpen()) return;
+    if (event.key === 'Escape') { event.preventDefault(); this.closeMenu(); }
+    if (event.key !== 'Tab') return;
+    const items = this.primaryNav?.nativeElement.querySelectorAll<HTMLElement>('a[href], button');
+    if (!items?.length) return;
+    const first = items[0], last = items[items.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault(); last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault(); first.focus();
+    }
   }
 
   protected toggleForOperatorsMenu(): void {
@@ -178,6 +214,7 @@ export class App implements AfterViewInit, OnDestroy {
   }
 
   private async onAppNavigationClick(event: MouseEvent): Promise<void> {
+    if (this.menuOpen() && event.target instanceof Element && event.target.closest('.site-nav a')) this.closeMenu();
     const link = this.findAppNavigationLink(event.target);
 
     if (
@@ -280,7 +317,10 @@ export class App implements AfterViewInit, OnDestroy {
 
     const url = new URL(link.href, window.location.href);
 
-    return url.origin === window.location.origin && url.pathname !== window.location.pathname;
+    // Handle repeated clicks on the current page without a document reload.
+    // Leave same-page fragment/query links to their normal browser behavior.
+    return url.origin === window.location.origin &&
+      (url.pathname !== window.location.pathname || url.href === window.location.href);
   }
 
   private getInternalLinkPath(link: HTMLAnchorElement): string | null {
