@@ -1,5 +1,5 @@
 {
-  "name": "bazzium-dev",
+  "name": "dev-bazzium",
   "main": "worker/index.ts",
   "compatibility_date": "2026-10-20",
   "vars": {
