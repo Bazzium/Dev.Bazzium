@@ -21,7 +21,7 @@ interface SeoMeta {
 export class SeoService {
   private readonly siteName = 'Bazzium | Dev';
   private readonly baseUrl = 'https://dev.bazzium.com';
-  private readonly defaultImage = `${this.baseUrl}/og-placeholder.png`;
+  private readonly defaultImage = `${this.baseUrl}/og-bazzium-dev.png`;
 
   constructor(
     private readonly title: Title,
