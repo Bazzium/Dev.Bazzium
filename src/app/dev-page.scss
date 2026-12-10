@@ -41,20 +41,135 @@ aside, .grid article { padding: 2rem; background: var(--surface); border: 1px so
   }
 }
 .service-list h2 { margin-top: 0; }
+@media (max-width: 800px) and (orientation: portrait) {
+  .service-list article.illustrated-row {
+    row-gap: 0;
+    padding-bottom: 1rem;
+  }
+
+  .service-list .illustrated-row > div > p:last-child {
+    margin-bottom: 0;
+  }
+
+  .service-list .illustrated-row > .row-art {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 300px;
+    max-width: 100%;
+  }
+}
 .service-list p { max-width: 75ch; }
 .note { margin-top: 3rem; }
 .cta { display: flex; align-items: center; justify-content: space-between; gap: 2rem; margin-top: 5rem; padding-top: 2rem; border-top: 1px solid var(--line); }
 .portfolio-note { margin-top: 2rem; }
 .email { overflow-wrap: anywhere; }
+.contact-envelope {
+  animation: envelope-float 5s ease-in-out infinite;
+  transform-origin: center;
+}
+.contact-envelope > * {
+  stroke-width: 2.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+@keyframes envelope-float {
+  0%, 100% { transform: translateY(0) rotate(-8deg); }
+  50% { transform: translateY(-7px) rotate(-5deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-envelope { animation: none; }
+}
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 @media (max-width: 800px) { .hero-content, .grid { grid-template-columns: 1fr; } .cta { flex-direction: column; align-items: flex-start; } .section { margin-top: 4rem; margin-bottom: 4rem; } aside, .grid article { padding: 1.4rem; } }
 
 .hero-content.contact-layout{align-items:start;}
-.contact-layout>aside{margin-top:6rem;padding-bottom:3.375rem;}
-@media(max-width:800px){.contact-layout>aside{margin-top:0;padding-bottom:1.4rem;}}
+.email-card { margin: 1.5rem 0; }
 
-.projects .card-art{transform:none;}
+.projects .project-card > .eyebrow { padding-right: 3rem; }
+.projects .card-art { transform: none; }
+.project-card > a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+}
+.project-preview {
+  position: relative;
+  z-index: 1;
+  margin: 1rem 0 1.5rem;
+  padding: 0 12% 5% 0;
+}
+.preview-desktop, .preview-mobile {
+  overflow: hidden;
+  border: 1px solid #41536d;
+  background: #101b2c;
+  box-shadow: 0 12px 30px #0004;
+}
+.preview-desktop { border-radius: 8px; }
+.preview-browser {
+  display: flex;
+  gap: 4px;
+  padding: 7px 9px;
+}
+.preview-browser i { width: 5px; height: 5px; border-radius: 50%; background: #8296b0; }
+.project-preview img { display: block; width: 100%; height: auto; }
+.preview-mobile {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 26%;
+  padding: 4px;
+  border-radius: 14px;
+}
+.preview-mobile img { border-radius: 10px; }
+
+.inquiry-form { max-width: 760px; margin: 0; }
+
+.instagram-section, .email-section { min-width: 0; }
+.instagram-section > .btn, .email-section > .btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  width: min(100%, 16rem);
+  margin-inline: auto;
+  text-align: center;
+}
+.instagram-profile {
+  display: block;
+  width: 100%;
+  height: 380px;
+  margin: 1.5rem 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+@media (max-width: 800px) and (orientation: portrait) {
+  .instagram-section > .btn, .email-section > .btn {
+    width: 100%;
+  }
+}
+
+@media (min-width: 801px) {
+  .hero-content.contact-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto minmax(380px, auto) auto;
+    row-gap: 1.5rem;
+  }
+  .instagram-section, .email-section {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: 1 / 4;
+  }
+  .email-section { grid-column: 1; }
+  .instagram-section { grid-column: 2; }
+  .instagram-profile, .email-card { margin: 0; height: 100%; }
+  .instagram-section > .btn, .email-section > .btn { justify-self: center; }
+}
 
 .service-card-body {
   display: grid;
@@ -86,6 +201,30 @@ aside, .grid article { padding: 2rem; background: var(--surface); border: 1px so
 
 @media (min-width: 801px) {
   .grid.projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid.projects .project-card {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    gap: 1rem;
+    align-content: start;
+  }
+  .project-card > .card-art { grid-column: 1; grid-row: 1; margin: 0; }
+  .projects .project-card > .eyebrow { grid-column: 1; grid-row: 2; margin: 0; padding-right: 0; }
+  .project-card > h2 {
+    grid-column: 1;
+    grid-row: 3;
+    align-self: center;
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  .project-card > .project-preview {
+    grid-column: 2;
+    grid-row: 1 / 4;
+    align-self: start;
+    margin: 2.5rem 0 0;
+    min-width: 0;
+  }
+  .project-card > p:not(.eyebrow) { grid-column: 1 / -1; margin: 0; }
+  .project-card > a { grid-column: 1 / -1; }
 }
 
 @media (max-width: 800px) {

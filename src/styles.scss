@@ -1,8 +1,82 @@
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Sora:wght@600;700&display=swap');
 
+@media (max-width: 800px) and (orientation: portrait) {
+  .intro-layout.inner-intro[data-page="inquiry"] .contact-motif {
+    position: absolute;
+    right: 0;
+    bottom: .75rem;
+    transform: none;
+    width: 240px;
+    max-width: 100%;
+    padding: 0;
+    opacity: .3;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .intro-layout.inner-intro[data-page="inquiry"] {
+    isolation: isolate;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+  }
+
+  .intro-layout.inner-intro[data-page="inquiry"] .intro {
+    padding-bottom: 0;
+  }
+
+  .intro-layout.inner-intro[data-page="inquiry"] .intro > :last-child {
+    margin-bottom: 0;
+  }
+
+  .intro-layout.inner-intro[data-page="inquiry"] .contact-motif svg {
+    width: 100%;
+    margin: 0;
+  }
+
+  .intro-layout.inner-intro[data-page="contact"] {
+    isolation: isolate;
+    padding-block: 0;
+  }
+
+  .intro-layout.inner-intro[data-page="contact"] .intro {
+    padding-block: 3.5rem;
+  }
+
+  .intro-layout.inner-intro[data-page="contact"] .intro > :first-child {
+    margin-top: 0;
+  }
+
+  .intro-layout.inner-intro[data-page="contact"] .intro > :last-child {
+    margin-bottom: 0;
+  }
+
+  .intro-layout.inner-intro[data-page="contact"] .contact-motif {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 160px;
+    padding: 0;
+    opacity: .14;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .intro-layout.inner-intro[data-page="contact"] .contact-motif svg {
+    width: 100%;
+    margin: 0;
+  }
+
+  .intro-layout.inner-intro[data-page="contact"] .contact-motif > span {
+    display: none;
+  }
+}
+
 @media (max-width: 800px) {
   .site-main:has(app-dev-page > .cta),
-  .site-main:has(app-dev-page > .contact-layout) { padding-bottom: 2rem; }
+  .site-main:has(app-dev-page > .contact-layout),
+  .site-main:has(app-dev-page > .inquiry-form) { padding-bottom: 2rem; }
   app-dev-page .hero-content.contact-layout { padding-bottom: 0; }
 }
 

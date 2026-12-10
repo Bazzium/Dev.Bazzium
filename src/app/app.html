@@ -13,8 +13,8 @@
       <a href="/portfolio/" data-primary-nav-link [class.active]="isActive('/portfolio')" [attr.aria-current]="isActive('/portfolio') ? 'page' : null">Portfolio</a>
       <a href="/saradnja/" data-primary-nav-link [class.active]="isActive('/saradnja')" [attr.aria-current]="isActive('/saradnja') ? 'page' : null">Saradnja</a>
       <a href="/kontakt/" data-primary-nav-link [class.active]="isActive('/kontakt')" [attr.aria-current]="isActive('/kontakt') ? 'page' : null">Kontakt</a>
-      <a class="nav-inquiry" routerLink="/kontakt/">Upit <app-arrow-up-right /></a>
-      <a class="nav-contact" href="/kontakt/" (click)="closeMenu()">Razgovarajmo o tvom projektu <app-arrow-up-right /></a>
+      <a class="nav-inquiry" routerLink="/upit/">Upit <app-arrow-up-right /></a>
+      <a class="nav-contact" href="/upit/" (click)="closeMenu()">Razgovarajmo o tvom projektu <app-arrow-up-right /></a>
     </nav>
   </div></header>
   <main [attr.inert]="menuOpen() ? '' : null" id="main-content" class="site-main"><router-outlet /></main>
@@ -33,7 +33,7 @@
         <span>dev.bazzium</span>
       </a>
     </section>
-    <a class="footer-cta" routerLink="/kontakt/">Pošalji upit <app-arrow-up-right /></a>
+    <a class="footer-cta" routerLink="/upit/">Pošalji upit <app-arrow-up-right /></a>
     </div>
   </div><small>© 2026 Bazzium | Dev</small></footer>
 </div>

@@ -29,7 +29,7 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
       </label>
       <div class="trap" aria-hidden="true"><label>Website<input formControlName="website" tabindex="-1" autocomplete="off"></label></div>
       <p class="privacy-note">Email koristimo da odgovorimo na tvoj upit.</p>
-      <button type="submit" [disabled]="sending()">{{ sending() ? 'Slanje…' : 'Pošalji upit' }} @if (!sending()) { <app-arrow-up-right /> }</button>
+      <button type="submit" [disabled]="sending()">{{ sending() ? 'Slanje…' : 'Pošalji poruku' }} @if (!sending()) { <app-arrow-up-right /> }</button>
       @if (success()) { <p class="success" role="status">Upit je poslat. Hvala što si nam predstavio svoju ideju!</p> }
       @if (error()) { <p class="error" role="alert">{{ error() }} Možeš nam pisati na <a href="mailto:dev@bazzium.com">dev&#64;bazzium.com</a>.</p> }
     </form>`,

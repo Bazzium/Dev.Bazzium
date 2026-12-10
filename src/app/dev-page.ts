@@ -30,15 +30,16 @@ import { SeoService } from './services/seo.service';
       @case ('process') {
         <div class="page-motif process-motif" aria-label="Četiri koraka saradnje"><span>OD PRVOG RAZGOVORA DO OBJAVE</span><div><b>01</b><i></i><b>02</b><i></i><b>03</b><i></i><b>04</b></div></div>
       }
+      @case ('inquiry') { <div class="page-motif contact-motif" aria-hidden="true"><app-section-art variant="path" /></div> }
       @case ('contact') {
-        <div class="page-motif contact-motif" aria-hidden="true"><svg viewBox="0 0 240 170" fill="none"><rect x="20" y="30" width="200" height="120" rx="10" stroke="currentColor" stroke-width="2"/><path d="m20 40 100 66 100-66M20 148l66-56m134 56-66-56" stroke="currentColor" stroke-width="2"/><circle cx="211" cy="30" r="20" fill="#101c2e" stroke="#9e8fff" stroke-width="2"/><path d="M202 30h18m-9-9v18" stroke="#9e8fff" stroke-width="2"/></svg><span>HAJDE DA SE UPOZNAMO.</span></div>
+        <div class="page-motif contact-motif" aria-hidden="true"><svg class="contact-envelope" viewBox="0 0 240 170" fill="none"><rect x="20" y="30" width="200" height="120" rx="10" stroke="currentColor" stroke-width="2"/><path d="M20 40 120 106 220 40M23 147 86 83.56M217 147 154 83.56" stroke="currentColor" stroke-width="2"/><circle cx="211" cy="30" r="20" fill="#101c2e" stroke="#9e8fff" stroke-width="2"/><path d="M202 30h18m-9-9v18" stroke="#9e8fff" stroke-width="2"/></svg><span>HAJDE DA SE UPOZNAMO.</span></div>
       }
     }
     </div>
     @if (page.kind === 'home') {
       <div class="hero-content">
-        <div><h2>Od prve stranice do poslovnog sistema.</h2><p>Predstavi ponudu, prodaj online ili pojednostavi svakodnevni rad. Razvijamo interfejs, bazu podataka i poslovnu logiku kao povezanu celinu.</p><div class="actions"><a class="btn" routerLink="/kontakt/">Razgovarajmo o tvom projektu <app-arrow-up-right /></a><a class="btn secondary" routerLink="/portfolio/">Pogledaj radove</a></div></div>
-        <aside class="studio-note"><span class="eyebrow">01 / OD IDEJE DO OBJAVE</span><h2>Dobro rešenje počinje<br>dobrim razumevanjem.</h2><p>Tvoj posao je polazna tačka. Dizajn i tehnologija daju mu prostor da se predstavi.</p><a routerLink="/saradnja/">Upoznaj proces <app-arrow-up-right /></a></aside>
+        <div><h2>Od prve stranice do poslovnog sistema.</h2><p>Predstavi ponudu, prodaj online ili pojednostavi svakodnevni rad. Razvijamo interfejs, bazu podataka i poslovnu logiku kao povezanu celinu.</p><div class="actions"><a class="btn" routerLink="/upit/">Razgovarajmo o tvom projektu <app-arrow-up-right /></a><a class="btn secondary" routerLink="/portfolio/">Pogledaj radove</a></div></div>
+        <aside class="studio-note"><span class="eyebrow">OD IDEJE DO OBJAVE</span><h2>Dobro rešenje počinje<br>dobrim razumevanjem.</h2><p>Tvoj posao je polazna tačka. Dizajn i tehnologija daju mu prostor da se predstavi.</p><a routerLink="/saradnja/">Upoznaj proces <app-arrow-up-right /></a></aside>
       </div>
       <section class="section motion-section" appParallax><app-section-art class="section-background" variant="orbit" /><h2>Šta je potrebno tvom poslu?</h2><div class="grid services-grid">
         @for (service of services; track service.title; let i = $index) {
@@ -66,7 +67,11 @@ import { SeoService } from './services/seo.service';
     @if (page.kind === 'portfolio') {
       <div class="grid projects">
         @for (project of projects; track project.url; let i = $index) {
-          <article><app-section-art class="card-art" variant="layers" [gradientId]="'portfolio-axis-' + i" /><p class="eyebrow">{{ project.type }}</p><h2>{{ project.title }}</h2><p>{{ project.text }}</p><a [href]="project.url" target="_blank" rel="noopener noreferrer">Poseti {{ project.domain }} <app-arrow-up-right /><span class="sr-only"> (novi tab)</span></a></article>
+          <article class="project-card"><app-section-art class="card-art" variant="layers" [gradientId]="'portfolio-axis-' + i" /><p class="eyebrow">{{ project.type }}</p><h2>{{ project.title }}</h2><p>{{ project.text }}</p>
+            <div class="project-preview">
+              <div class="preview-desktop"><div class="preview-browser" aria-hidden="true"><i></i><i></i><i></i></div><img [src]="'/portfolio/' + project.preview + '-desktop.jpg'" [alt]="project.title + ' — desktop prikaz sajta'" width="1440" height="900" loading="lazy" decoding="async" /></div>
+              <div class="preview-mobile"><img [src]="'/portfolio/' + project.preview + '-mobile.jpg'" [alt]="project.title + ' — mobilni prikaz sajta'" width="390" height="844" loading="lazy" decoding="async" /></div>
+            </div><a [href]="project.url" target="_blank" rel="noopener noreferrer">Poseti {{ project.domain }} <app-arrow-up-right /><span class="sr-only"> (novi tab)</span></a></article>
         }
       </div>
       <p class="portfolio-note">Svaki projekat počinje drugačijim poslom, publikom i ciljem. Pogledaj objavljene sajtove da upoznaš dosadašnji rad.</p>
@@ -80,11 +85,14 @@ import { SeoService } from './services/seo.service';
       <aside class="note"><h2>Šta je korisno da pripremiš?</h2><p>Kratak opis posla, logo ako ga imaš, sadržaj koji želiš da predstaviš i primere sajtova koji ti se dopadaju. Ako tek razrađuješ ideju, možemo da krenemo od razgovora.</p></aside>
     }
     @if (page.kind === 'contact') {
-      <div class="hero-content contact-layout"><div><h2>Ispričaj nam svoju ideju.</h2><p>Napiši čime se baviš, kakav sajt ili aplikaciju želiš i koje procese ili sisteme treba povezati. Ako imaš okviran rok ili budžet, možeš i to da navedeš.</p><app-contact-form /></div><aside class="motion-section" appParallax><app-section-art class="card-art" variant="path" /><p class="eyebrow">Piši nam</p><h2 class="email"><a href="mailto:dev@bazzium.com">dev&#64;bazzium.com</a></h2><p>Od prve ideje do konkretnog dogovora.</p></aside></div>
+      <div class="hero-content contact-layout"><section class="email-section"><div class="email-intro"><p class="eyebrow">Email</p><h2>Piši nam</h2><p>Od prve ideje do konkretnog dogovora.</p></div><aside class="email-card motion-section" appParallax><app-section-art class="card-art" variant="path" /><h2 class="email"><a href="mailto:dev@bazzium.com">dev&#64;bazzium.com</a></h2><p>Možeš nam poslati upit i direktno preko sajta.</p></aside><a class="btn" routerLink="/upit/">Pošalji upit <app-arrow-up-right /></a></section><section class="instagram-section"><div class="instagram-intro"><p class="eyebrow">Instagram</p><h2>Pronađi nas i na Instagramu.</h2><p>Zaprati nas za nove projekte i ideje.</p></div><iframe class="instagram-profile" src="https://www.instagram.com/dev.bazzium/embed/" title="Instagram profil dev.bazzium" loading="lazy" width="540" height="380" referrerpolicy="strict-origin-when-cross-origin"></iframe><a class="btn" href="https://www.instagram.com/dev.bazzium/" target="_blank" rel="noopener noreferrer" aria-label="Otvori Instagram profil dev.bazzium (novi tab)">Otvori Instagram <app-arrow-up-right /></a></section></div>
     }
     @if (page.kind === 'not-found') { <a class="btn" routerLink="/">Vrati se na početnu</a> }
-    @if (page.kind !== 'contact' && page.kind !== 'not-found') {
-      <section class="cta motion-section" appParallax><app-section-art class="section-background" variant="orbit" /><div><p class="eyebrow">Sledeći korak</p><h2>Hajde da razvijemo tvoju ideju.</h2></div><a class="btn" routerLink="/kontakt/">Pošalji upit <app-arrow-up-right /></a></section>
+    @if (page.kind === 'inquiry') {
+      <section class="inquiry-form"><h2>O tvom projektu</h2><p>Napiši čime se baviš, kakav sajt ili aplikaciju želiš i koje procese ili sisteme treba povezati. Ako imaš okviran rok ili budžet, možeš i to da navedeš.</p><app-contact-form /></section>
+    }
+    @if (page.kind !== 'contact' && page.kind !== 'inquiry' && page.kind !== 'not-found') {
+      <section class="cta motion-section" appParallax><app-section-art class="section-background" variant="orbit" /><div><p class="eyebrow">Sledeći korak</p><h2>Hajde da razvijemo tvoju ideju.</h2></div><a class="btn" routerLink="/upit/">Pošalji upit <app-arrow-up-right /></a></section>
     }
   `,
   styleUrl: './dev-page.scss',
@@ -103,10 +111,10 @@ export class DevPage {
     { title: 'Integracije i unapređenja', art: 'integrations', text: 'Poveži alate koje koristiš i unapredi postojeće rešenje.', details: 'API integracije, povezivanje sa CRM/ERP sistemima i automatizacija razmene podataka. Nadogradnja funkcionalnosti i redizajn postojećih sajtova i aplikacija.' },
   ];
   protected readonly projects = [
-    { title: 'Bel Centar', type: 'Elektromaterijal i elektrooprema', text: 'Sajt sa katalogom elektromaterijala i elektroopreme, pregledom asortimana i slanjem upita za proizvode.', domain: 'belcentar.rs', url: 'https://belcentar.rs/' },
-    { title: 'Naplati Sudar', type: 'Uslužna delatnost', text: 'Sajt za predstavljanje usluge naplate štete posle saobraćajne nezgode.', domain: 'naplatisudar.rs', url: 'https://naplatisudar.rs/' },
-    { title: 'Fitness Flow', type: 'Fitness i mentorstvo', text: 'Prezentacija online mentorstva, treninga i podrške.', domain: 'fitnessflow.rs', url: 'http://fitnessflow.rs/' },
-    { title: 'Bazzium', type: 'Tehnologija', text: 'Prezentacija iGaming tehnologije, proizvoda i mogućnosti integracije.', domain: 'bazzium.com', url: 'https://bazzium.com/' },
+    { title: 'Bel Centar', type: 'Elektromaterijal i elektrooprema', text: 'Sajt sa katalogom elektromaterijala i elektroopreme, pregledom asortimana i slanjem upita za proizvode.', preview: 'belcentar', domain: 'belcentar.rs', url: 'https://belcentar.rs/' },
+    { title: 'Naplati Sudar', type: 'Uslužna delatnost', text: 'Sajt za predstavljanje usluge naplate štete posle saobraćajne nezgode.', preview: 'naplatisudar', domain: 'naplatisudar.rs', url: 'https://naplatisudar.rs/' },
+    { title: 'Fitness Flow', type: 'Fitness i mentorstvo', text: 'Prezentacija online mentorstva, treninga i podrške.', preview: 'fitnessflow', domain: 'fitnessflow.rs', url: 'http://fitnessflow.rs/' },
+    { title: 'Bazzium', type: 'iGaming', text: 'Prezentacija iGaming proizvoda i mogućnosti integracije.', preview: 'bazzium', domain: 'bazzium.com', url: 'https://bazzium.com/' },
   ];
   protected readonly steps = [
     { title: 'Razgovor i dogovor', text: 'Upoznajemo tvoj posao i publiku. Dogovaramo cilj projekta, funkcionalnosti, obim, rok i cenu pre početka izrade.' },

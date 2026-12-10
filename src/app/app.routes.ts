@@ -7,6 +7,7 @@ export const routes: Routes = [
   { path: 'portfolio', component: DevPage, data: { kind: 'portfolio', path: '/portfolio', title: 'Portfolio | Bazzium | Dev', eyebrow: 'Odabrani radovi', heading: 'Različiti poslovi. Ista pažnja prema detaljima.', description: 'Istraži četiri objavljena projekta iz našeg portfolija.' } },
   { path: 'saradnja', component: DevPage, data: { kind: 'process', path: '/saradnja', title: 'Saradnja | Bazzium | Dev', eyebrow: 'Kako radimo', heading: 'Od ideje do rešenja koje koristiš.', description: 'Jasni koraci i dogovor od početka saradnje.' } },
   { path: 'kontakt', component: DevPage, data: { kind: 'contact', path: '/kontakt', title: 'Kontakt | Bazzium | Dev', eyebrow: 'Razgovarajmo', heading: 'Tvoj novi projekat počinje razgovorom.', description: 'Pošalji ideju ili upit za izradu sajta ili web aplikacije na dev@bazzium.com.' } },
+  { path: 'upit', component: DevPage, data: { kind: 'inquiry', path: '/upit', title: 'Upit | Bazzium | Dev', eyebrow: 'Pošalji upit', heading: 'Ispričaj nam svoju ideju.', description: 'Popuni formu za izradu sajta ili web aplikacije. Javićemo ti se na email da dogovorimo sledeće korake.' } },
   { path: '**', component: DevPage, data: { kind: 'not-found', path: '/404', title: 'Stranica nije pronađena | Bazzium | Dev', eyebrow: '404', heading: 'Ova stranica ne postoji.', description: 'Vrati se na početnu i pronađi ono što te zanima.' } },
 ];
 
