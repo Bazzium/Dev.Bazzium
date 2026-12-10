@@ -34,6 +34,7 @@ export class App implements AfterViewInit, OnDestroy {
     opacity: 0,
     transform: 'translate3d(0, 0, 0)',
     width: '0px',
+    height: '0px',
   });
   protected readonly forOperatorsIndicator = signal({
     opacity: 0,
@@ -426,6 +427,7 @@ export class App implements AfterViewInit, OnDestroy {
         opacity: 0,
         transform: 'translate3d(0, 0, 0)',
         width: '0px',
+        height: '0px',
       });
       return;
     }
@@ -437,6 +439,7 @@ export class App implements AfterViewInit, OnDestroy {
       opacity: 1,
       transform: `translate3d(${(linkRect.left - navRect.left).toFixed(2)}px, ${(linkRect.top - navRect.top).toFixed(2)}px, 0)`,
       width: `${linkRect.width.toFixed(2)}px`,
+      height: `${linkRect.height.toFixed(2)}px`,
     });
   }
 

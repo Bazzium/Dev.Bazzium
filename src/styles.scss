@@ -1,7 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Sora:wght@600;700&display=swap');
 
 @media (max-width: 800px) {
-  .site-main:has(app-dev-page > .cta) { padding-bottom: 2rem; }
+  .site-main:has(app-dev-page > .cta),
+  .site-main:has(app-dev-page > .contact-layout) { padding-bottom: 2rem; }
+  app-dev-page .hero-content.contact-layout { padding-bottom: 0; }
 }
 
 // One continuous grid behind both hero columns, with symmetrical edge fading.
