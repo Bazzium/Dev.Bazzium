@@ -169,6 +169,8 @@
 }
 
 @media (min-width: 921px) {
+  .footer-about .footer-brand { margin-left: -.5rem; }
+
   .footer-contact-column {
     justify-self: end;
     width: min(100%, 18rem);
@@ -221,7 +223,7 @@
 }
 
 .footer-about p {
-  padding-left: 1rem;
+  padding-left: 0;
 }
 
 .footer-company h3 {
